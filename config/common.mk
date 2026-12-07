@@ -20,10 +20,19 @@ PRODUCT_PACKAGE_OVERLAYS += $(ATHENA_VENDOR)/overlay/common
 PRODUCT_PACKAGES += \
     AthenaCenter
 
-# From Infinity X
+# From Infinity X: needs nothing from Infinity's framework
+PRODUCT_PACKAGES += \
+    OmniStyle
+
+# From Infinity X: needs snippets/athena-infinity.xml in the manifest and
+# Infinity's framework changes ported into your frameworks/base fork.
+ifeq ($(ATHENA_INCLUDE_INFINITY),true)
 PRODUCT_PACKAGES += \
     OmniJaws \
-    OmniStyle
+    AxQuickLook \
+    AxThemeStore
+include packages/overlays/Themes/themes.mk
+endif
 
 # Pentas (Yasvara). Needs snippets/athena-pentas.xml in the manifest and the
 # Yasvara framework ports; devices set TARGET_INCLUDE_PENTAS := true and

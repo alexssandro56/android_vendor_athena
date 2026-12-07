@@ -8,6 +8,7 @@
 #
 #   vendor/athena/tools/athena-port.sh frameworks/base
 #   vendor/athena/tools/athena-port.sh frameworks/native
+#   vendor/athena/tools/athena-port.sh packages/apps/Settings
 set -euo pipefail
 
 path=${1:?usage: $0 <project path, e.g. frameworks/base>}
@@ -19,7 +20,13 @@ add() { git remote get-url "$1" >/dev/null 2>&1 || git remote add "$1" "$2"; }
 add zeroone  "https://github.com/ZeroOne-OS/$lineage_name"
 add lineage  "https://github.com/LineageOS/$lineage_name"
 add yasvara  "https://github.com/Yasvara/$lineage_name"
-add infinity "https://github.com/ProjectInfinity-X/$infinity_name"
+# Infinity X keeps its biggest forks on Gitea, the rest on GitHub.
+case "$infinity_name" in
+    frameworks_base|packages_apps_Settings|packages_apps_Launcher3)
+        add infinity "https://gitea.com/projectInfinity-x/$infinity_name" ;;
+    *)
+        add infinity "https://github.com/ProjectInfinity-X/$infinity_name" ;;
+esac
 
 git fetch zeroone zero-17
 git fetch lineage lineage-24.0
