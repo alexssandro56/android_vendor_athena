@@ -1,0 +1,36 @@
+#
+# SPDX-FileCopyrightText: The ATHENA Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# ATHENA product config. A device inherits it after its Lineage product:
+#
+#   $(call inherit-product, device/<vendor>/<device>/lineage_<device>.mk)
+#   $(call inherit-product, vendor/athena/config/common.mk)
+#   PRODUCT_NAME := athena_<device>
+#
+# vendor/lineage (the ZeroOne fork) stays the build base; this adds ATHENA.
+
+ATHENA_VENDOR := vendor/athena
+
+$(call inherit-product, $(ATHENA_VENDOR)/config/version.mk)
+
+PRODUCT_PACKAGE_OVERLAYS += $(ATHENA_VENDOR)/overlay/common
+
+# ATHENA apps
+PRODUCT_PACKAGES += \
+    AthenaCenter
+
+# From Infinity X
+PRODUCT_PACKAGES += \
+    OmniJaws \
+    OmniStyle
+
+# Pentas (Yasvara). Needs snippets/athena-pentas.xml in the manifest and the
+# Yasvara framework ports; devices set TARGET_INCLUDE_PENTAS := true and
+# include packages/apps/Pentas/sepolicy/sepolicy.mk from BoardConfig.
+ifeq ($(TARGET_INCLUDE_PENTAS),true)
+PRODUCT_PACKAGES += \
+    Pentas \
+    pantaud \
+    pantau_atlas
+endif

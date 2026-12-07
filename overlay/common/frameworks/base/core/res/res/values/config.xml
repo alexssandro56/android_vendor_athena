@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Lets Athena Center's game mode turn Do Not Disturb on and off.
+         Keeps AOSP's camera2 entry. -->
+    <string name="config_defaultDndAccessPackages" translatable="false">com.android.camera2:org.athena.center</string>
+</resources>
