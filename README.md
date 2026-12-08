@@ -14,6 +14,7 @@ Configuração da ROM [ATHENA](https://github.com/alexssandro56/athena_manifest)
 | `overlay/AthenaFrameworkOverlay/` | papel de parede padrão (RRO com prioridade acima do `FrameworkOverlayCustom` da ZeroOne) |
 | `bootanimation/` | animações de boot claro e escuro; o `vendor/lineage` (fork `athena-17`) usa estas no lugar das da ZeroOne |
 | `sdk/` | bibliotecas de outros projetos que os apps precisam (`ax_platform_hooks`, da AxionOS) |
+| `tools/athena-keys.sh` | cria as chaves próprias (release-keys) em `vendor/lineage-priv/keys` |
 | `tools/athena-ota-json.py` | gera o `<device>.json` da OTA a partir do zip compilado |
 | `overlay/common/packages/apps/Updater/` | o atualizador busca as builds da ATHENA (`AthenaOs-onyx/OTA`), não as da ZeroOne |
 | `tools/generate_athena_art.py` | desenha as animações, o papel de parede e as prévias em `art/` (Pillow) |
@@ -42,6 +43,19 @@ cores do sistema do papel de parede, então o tema padrão já sai nesses tons.
 | <img src="art/boot-dark.png" width="200"> | <img src="art/boot-light.png" width="200"> | <img src="art/wallpaper.png" width="200"> |
 
 Para mudar algo, edite `tools/generate_athena_art.py` e rode `python3 tools/generate_athena_art.py`.
+
+## Assinar com chaves próprias
+
+Sem isso a build sai com as chaves de teste públicas do Android (test-keys). Uma vez, na sua máquina:
+
+```bash
+vendor/athena/tools/athena-keys.sh "/C=BR/ST=Estado/L=Cidade/O=ATHENA/OU=ATHENA/CN=ATHENA"
+```
+
+As chaves ficam em `vendor/lineage-priv/keys` (fora de qualquer repositório). **Guarde uma cópia
+segura e nunca publique.** Sem elas não dá para lançar atualizações que instalem por cima das
+suas builds; quem tiver elas consegue assinar builds que o seu aparelho aceita. A primeira build
+com chaves novas precisa de instalação limpa se o aparelho tinha uma build com test-keys.
 
 ## Publicar uma build (OTA)
 
