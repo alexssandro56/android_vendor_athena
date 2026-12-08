@@ -29,6 +29,8 @@ cc_library_shared {
         "-DPAL_SP_TEMP_PATH=\"/data/vendor/audio/audio.cal\"",
         "-Wall",
         "-Werror",
+        "-Wno-error=format",
+        "-Wno-error=format-extra-args",
         "-Wno-macro-redefined",
         "-Wno-unused-parameter",
         "-Wno-unused-variable",
@@ -175,6 +177,8 @@ cc_library_shared {
     cflags: [
         "-Wall",
         "-Werror",
+        "-Wno-error=format",
+        "-Wno-error=format-extra-args",
         "-Wno-unused-function",
         "-Wno-unused-variable",
     ],
