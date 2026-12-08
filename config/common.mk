@@ -60,6 +60,13 @@ endif
 # snippets/athena-pentas.xml in the manifest and GameSpace in frameworks/base;
 # devices set TARGET_INCLUDE_PENTAS := true and include
 # packages/apps/Pentas/sepolicy/sepolicy.mk from BoardConfig.
+ifeq ($(ATHENA_INCLUDE_LOCKSTYLES),true)
+# Lunaris's lock screen clock styles; needs the LockStyles changes in frameworks/base
+# and snippets/athena-lockstyles.xml in the manifest (LockStyles app, TensorFlow Lite JNI).
+PRODUCT_PACKAGES += \
+    LunarisLockStyles
+endif
+
 ifeq ($(TARGET_INCLUDE_PENTAS),true)
 PRODUCT_PACKAGES += \
     Pentas

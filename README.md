@@ -31,6 +31,7 @@ Variáveis que o aparelho pode definir antes de herdar `config/common.mk`:
 | `ATHENA_INCLUDE_OPTIMIZER` | vazio (desligado): OptimizationEngine (Lunaris) |
 | `ATHENA_INCLUDE_QUICKLOOK` | vazio (desligado): AxQuickLook (Infinity X) |
 | `ATHENA_INCLUDE_INFINITY` | vazio (desligado): AxThemeStore, Themes |
+| `ATHENA_INCLUDE_LOCKSTYLES` | vazio (desligado): LockStyles (Lunaris), estilos de relógio da tela de bloqueio; precisa do `snippets/athena-lockstyles.xml` no manifest |
 | `TARGET_INCLUDE_PENTAS` | vazio (desligado) |
 
 ## Visual
