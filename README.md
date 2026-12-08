@@ -16,7 +16,7 @@ Configuração da ROM [ATHENA](https://github.com/alexssandro56/athena_manifest)
 | `sdk/` | bibliotecas de outros projetos que os apps precisam (`ax_platform_hooks`, da AxionOS) |
 | `tools/athena-keys.sh` | cria as chaves próprias (release-keys) em `vendor/lineage-priv/keys` |
 | `tools/athena-ota-json.py` | gera o `<device>.json` da OTA a partir do zip compilado |
-| `overlay/common/packages/apps/Updater/` | o atualizador busca as builds da ATHENA (`AthenaOs-onyx/OTA`), não as da ZeroOne |
+| `overlay/common/packages/apps/Updater/` | o atualizador busca as builds da ATHENA (`AthenaOs-onyx/Ota`), não as da ZeroOne |
 | `tools/generate_athena_art.py` | desenha as animações, o papel de parede e as prévias em `art/` (Pillow) |
 | `tools/athena-port.sh` | prepara o branch `athena-17` de um fork do framework e lista os commits da Yasvara e do Infinity X |
 
@@ -59,9 +59,9 @@ com chaves novas precisa de instalação limpa se o aparelho tinha uma build com
 
 ## Publicar uma build (OTA)
 
-O atualizador lê `https://raw.githubusercontent.com/AthenaOs-onyx/OTA/athena-17/<device>.json`.
+O atualizador lê `https://raw.githubusercontent.com/AthenaOs-onyx/Ota/athena-17/<device>.json`.
 
 1. Compile: `m athena` (gera `out/target/product/<device>/ATHENA-<versão>.zip`).
 2. Suba o zip num lugar público (por exemplo, uma release no GitHub).
 3. Gere a entrada: `python3 vendor/athena/tools/athena-ota-json.py <device> <URL do zip> > <device>.json`
-4. Faça commit do `<device>.json` no branch `athena-17` do repositório `AthenaOs-onyx/OTA`.
+4. Faça commit do `<device>.json` no branch `athena-17` do repositório `AthenaOs-onyx/Ota`.

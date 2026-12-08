@@ -12,8 +12,8 @@ Run from the top of the tree after `m athena` (or `m bacon`):
 
 It reads out/target/product/<device>/ for the newest ATHENA-*.zip and its build.prop, and
 prints <device>.json. Commit that file as <device>.json on branch athena-17 of
-AthenaOs-onyx/OTA: the Updater fetches
-https://raw.githubusercontent.com/AthenaOs-onyx/OTA/athena-17/<device>.json.
+AthenaOs-onyx/Ota: the Updater fetches
+https://raw.githubusercontent.com/AthenaOs-onyx/Ota/athena-17/<device>.json.
 The URL is where the zip is uploaded (a GitHub release, for example), named as the zip.
 """
 
