@@ -1,5 +1,7 @@
 # vendor/athena
 
+<p align="center"><img src="art/logo.png" width="160"></p>
+
 Configuração da ROM [ATHENA](https://github.com/alexssandro56/athena_manifest).
 
 | Arquivo | Para quê |
@@ -7,6 +9,9 @@ Configuração da ROM [ATHENA](https://github.com/alexssandro56/athena_manifest)
 | `config/common.mk` | o que o produto `athena_<device>` herda: apps (Athena Center, OmniStyle; Infinity X e Pentas opcionais) |
 | `config/version.mk` | versão e propriedades `ro.athena.*` |
 | `overlay/common/` | padrões do framework (acesso do Athena Center ao Não perturbe) |
+| `overlay/AthenaFrameworkOverlay/` | papel de parede padrão (RRO com prioridade acima do `FrameworkOverlayCustom` da ZeroOne) |
+| `bootanimation/` | animações de boot claro e escuro; o `vendor/lineage` (fork `athena-17`) usa estas no lugar das da ZeroOne |
+| `tools/generate_athena_art.py` | desenha as animações, o papel de parede e as prévias em `art/` (Pillow) |
 | `tools/athena-port.sh` | prepara o branch `athena-17` de um fork do framework e lista os commits da Yasvara e do Infinity X |
 
 Variáveis que o aparelho pode definir antes de herdar `config/common.mk`:
@@ -17,3 +22,15 @@ Variáveis que o aparelho pode definir antes de herdar `config/common.mk`:
 | `ATHENA_BUILD_TYPE` | `UNOFFICIAL` |
 | `ATHENA_INCLUDE_INFINITY` | vazio (desligado): OmniJaws, AxQuickLook, AxThemeStore, Themes |
 | `TARGET_INCLUDE_PENTAS` | vazio (desligado) |
+
+## Visual
+
+A marca é a coruja de Atena dentro da égide (o escudo): dourado `#E2B85C` sobre a noite
+`#070916`/`#181F4A`; no tema claro, tinta `#1C2452` sobre marfim `#F6F1E6`. O Monet tira as
+cores do sistema do papel de parede, então o tema padrão já sai nesses tons.
+
+| Boot (escuro) | Boot (claro) | Papel de parede |
+|---|---|---|
+| <img src="art/boot-dark.png" width="200"> | <img src="art/boot-light.png" width="200"> | <img src="art/wallpaper.png" width="200"> |
+
+Para mudar algo, edite `tools/generate_athena_art.py` e rode `python3 tools/generate_athena_art.py`.

@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: The ATHENA Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// ATHENA's default wallpaper (tools/generate_athena_art.py). Priority above
+// vendor/lineage's FrameworkOverlayCustom (2), so it replaces ZeroOne's.
+runtime_resource_overlay {
+    name: "AthenaFrameworkOverlay",
+    product_specific: true,
+}

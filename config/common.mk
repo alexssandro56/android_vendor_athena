@@ -20,6 +20,12 @@ PRODUCT_PACKAGE_OVERLAYS += $(ATHENA_VENDOR)/overlay/common
 PRODUCT_PACKAGES += \
     AthenaCenter
 
+# ATHENA look: default wallpaper. The boot animations in bootanimation/ are
+# picked up by vendor/lineage's bootanimation/zeroone/Android.mk in place of
+# ZeroOne's (keep ZEROONE_BOOTANIMATION at its default, true).
+PRODUCT_PACKAGES += \
+    AthenaFrameworkOverlay
+
 # From Infinity X: needs nothing from Infinity's framework
 PRODUCT_PACKAGES += \
     OmniStyle
