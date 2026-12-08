@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: The ATHENA Project
+# SPDX-License-Identifier: Apache-2.0
+
+# OptimizationManager (frameworks/base, from Lunaris; rules from Lunaris-AOSP/device_lineage_sepolicy 7d32cb9 by Ghosuto)
+type optimization_service, system_server_service, service_manager_type;

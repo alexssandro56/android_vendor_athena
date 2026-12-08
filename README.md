@@ -8,6 +8,8 @@ Configuração da ROM [ATHENA](https://github.com/alexssandro56/athena_manifest)
 |---|---|
 | `config/common.mk` | o que o produto `athena_<device>` herda: apps (Athena Center, OmniStyle; Infinity X e Pentas opcionais) |
 | `config/version.mk` | versão e propriedades `ro.athena.*` |
+| `config/BoardConfigAthena.mk` | incluído pelo `BoardConfig.mk` do aparelho: sepolicy da ATHENA |
+| `sepolicy/` | regras dos serviços que a ATHENA adiciona ao framework (OptimizationManager) |
 | `overlay/common/` | padrões do framework (acesso do Athena Center ao Não perturbe) |
 | `overlay/AthenaFrameworkOverlay/` | papel de parede padrão (RRO com prioridade acima do `FrameworkOverlayCustom` da ZeroOne) |
 | `bootanimation/` | animações de boot claro e escuro; o `vendor/lineage` (fork `athena-17`) usa estas no lugar das da ZeroOne |

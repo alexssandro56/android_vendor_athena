@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: The ATHENA Project
+# SPDX-License-Identifier: Apache-2.0
+
+optimization                              u:object_r:optimization_service:s0
