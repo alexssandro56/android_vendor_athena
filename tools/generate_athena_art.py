@@ -3,15 +3,14 @@
 # SPDX-FileCopyrightText: The ATHENA Project
 # SPDX-License-Identifier: Apache-2.0
 #
-"""Draw ATHENA's boot animations and default wallpaper (Pillow only).
+"""Draw ATHENA's logo and default wallpaper (Pillow only).
 
 The mark is Athena's owl inside the Aegis shield: a shield outline, the owl's brow
 as a V, two eye rings and pupils. Run from anywhere:
 
     python3 vendor/athena/tools/generate_athena_art.py
 
-It rewrites vendor/athena/bootanimation/bootanimation{,-dark}.zip and
-vendor/athena/overlay/AthenaFrameworkOverlay/res/drawable-nodpi/default_wallpaper.png.
+It rewrites vendor/athena/overlay/AthenaFrameworkOverlay/res/drawable-nodpi/default_wallpaper.png.
 The outputs are committed; nothing here runs at build time.
 """
 
@@ -267,14 +266,11 @@ def wallpaper(path, w=1440, h=3200):
 
 
 def main():
-    bootanimation(os.path.join(ROOT, "bootanimation", "bootanimation.zip"), IVORY, INK)
-    bootanimation(os.path.join(ROOT, "bootanimation", "bootanimation-dark.zip"), (0, 0, 0), GOLD)
+    # The boot animation now comes from tools/generate_athena_bootanimation.py.
     wallpaper(os.path.join(ROOT, "overlay", "AthenaFrameworkOverlay", "res", "drawable-nodpi", "default_wallpaper.png"))
     # previews for the README
     prev = os.path.join(ROOT, "art")
     os.makedirs(prev, exist_ok=True)
-    frame((0, 0, 0), GOLD, 1.0, 0.8, 1.0).resize((540, 1080)).save(os.path.join(prev, "boot-dark.png"))
-    frame(IVORY, INK, 1.0, 0.3, 1.0).resize((540, 1080)).save(os.path.join(prev, "boot-light.png"))
     Image.open(os.path.join(ROOT, "overlay", "AthenaFrameworkOverlay", "res", "drawable-nodpi",
                             "default_wallpaper.png")).resize((540, 1200)).save(os.path.join(prev, "wallpaper.png"))
     logo = Image.new("RGBA", (512, 512), (0, 0, 0, 0))

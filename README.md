@@ -12,7 +12,7 @@ Configuração da ROM [ATHENA](https://github.com/alexssandro56/athena_manifest)
 | `sepolicy/` | regras dos serviços que a ATHENA adiciona ao framework (OptimizationManager) |
 | `overlay/common/` | padrões do framework (acesso do Athena Center ao Não perturbe) |
 | `overlay/AthenaFrameworkOverlay/` | papel de parede padrão (RRO com prioridade acima do `FrameworkOverlayCustom` da ZeroOne) |
-| `bootanimation/` | animações de boot claro e escuro; o `vendor/lineage` (fork `athena-17`) usa estas no lugar das da ZeroOne |
+| `bootanimation/` | animação de boot "athenaOS onyx" (o gato de `art/boot-cat.png`); o `vendor/lineage` (fork `athena-17`) usa esta no lugar da da ZeroOne |
 | `sdk/` | bibliotecas de outros projetos que os apps precisam (`ax_platform_hooks`, da AxionOS) |
 | `tools/athena-keys.sh` | cria as chaves próprias (release-keys) em `vendor/lineage-priv/keys` |
 | `tools/athena-ota-json.py` | gera o `<device>.json` da OTA a partir do zip compilado |
@@ -40,11 +40,12 @@ A marca é a coruja de Atena dentro da égide (o escudo): dourado `#E2B85C` sobr
 `#070916`/`#181F4A`; no tema claro, tinta `#1C2452` sobre marfim `#F6F1E6`. O Monet tira as
 cores do sistema do papel de parede, então o tema padrão já sai nesses tons.
 
-| Boot (escuro) | Boot (claro) | Papel de parede |
-|---|---|---|
-| <img src="art/boot-dark.png" width="200"> | <img src="art/boot-light.png" width="200"> | <img src="art/wallpaper.png" width="200"> |
+| Boot | Papel de parede |
+|---|---|
+| <img src="art/boot.png" width="200"> | <img src="art/wallpaper.png" width="200"> |
 
-Para mudar algo, edite `tools/generate_athena_art.py` e rode `python3 tools/generate_athena_art.py`.
+A animação de boot sai de `tools/generate_athena_bootanimation.py` (`python3 tools/generate_athena_bootanimation.py`,
+alguns minutos); o papel de parede e o logo, de `tools/generate_athena_art.py`.
 
 ## Assinar com chaves próprias
 
