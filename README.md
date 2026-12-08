@@ -13,6 +13,8 @@ Configuração da ROM [ATHENA](https://github.com/alexssandro56/athena_manifest)
 | `overlay/common/` | padrões do framework (acesso do Athena Center ao Não perturbe) |
 | `overlay/AthenaFrameworkOverlay/` | papel de parede padrão (RRO com prioridade acima do `FrameworkOverlayCustom` da ZeroOne) |
 | `bootanimation/` | animações de boot claro e escuro; o `vendor/lineage` (fork `athena-17`) usa estas no lugar das da ZeroOne |
+| `tools/athena-ota-json.py` | gera o `<device>.json` da OTA a partir do zip compilado |
+| `overlay/common/packages/apps/Updater/` | o atualizador busca as builds da ATHENA (`AthenaOs-onyx/OTA`), não as da ZeroOne |
 | `tools/generate_athena_art.py` | desenha as animações, o papel de parede e as prévias em `art/` (Pillow) |
 | `tools/athena-port.sh` | prepara o branch `athena-17` de um fork do framework e lista os commits da Yasvara e do Infinity X |
 
@@ -38,3 +40,12 @@ cores do sistema do papel de parede, então o tema padrão já sai nesses tons.
 | <img src="art/boot-dark.png" width="200"> | <img src="art/boot-light.png" width="200"> | <img src="art/wallpaper.png" width="200"> |
 
 Para mudar algo, edite `tools/generate_athena_art.py` e rode `python3 tools/generate_athena_art.py`.
+
+## Publicar uma build (OTA)
+
+O atualizador lê `https://raw.githubusercontent.com/AthenaOs-onyx/OTA/athena-17/<device>.json`.
+
+1. Compile: `m athena` (gera `out/target/product/<device>/ATHENA-<versão>.zip`).
+2. Suba o zip num lugar público (por exemplo, uma release no GitHub).
+3. Gere a entrada: `python3 vendor/athena/tools/athena-ota-json.py <device> <URL do zip> > <device>.json`
+4. Faça commit do `<device>.json` no branch `athena-17` do repositório `AthenaOs-onyx/OTA`.

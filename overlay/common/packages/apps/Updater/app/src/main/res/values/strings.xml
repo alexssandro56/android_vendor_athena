@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- ATHENA's OTA server: builds are listed in AthenaOs-onyx/OTA (branch athena-17),
+     one <device>.json per device. Without this, ATHENA would offer ZeroOne's builds. -->
+<resources>
+    <string name="export_path" translatable="false">ATHENA updates/</string>
+    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/AthenaOs-onyx/OTA/athena-17/{device}.json</string>
+    <string name="device_info_url" translatable="false">https://raw.githubusercontent.com/AthenaOs-onyx/OTA/athena-17/info/device-info.json</string>
+    <string name="report_issue_url" translatable="false">https://github.com/AthenaOs-onyx/OTA/issues</string>
+    <string name="header_download_url" translatable="false">https://github.com/AthenaOs-onyx</string>
+    <string name="blocked_update_info_url" translatable="false">https://github.com/AthenaOs-onyx</string>
+</resources>
