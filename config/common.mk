@@ -41,11 +41,17 @@ PRODUCT_PACKAGES += \
     OptimizationEngine
 endif
 
+# QuickLook (Infinity X's AxQuickLook): OmniJawsClient is in frameworks/base,
+# ax_compose in vendor/cloax, ax_platform_hooks in sdk/.
+ifeq ($(ATHENA_INCLUDE_QUICKLOOK),true)
+PRODUCT_PACKAGES += \
+    AxQuickLook
+endif
+
 # From Infinity X: needs snippets/athena-infinity.xml in the manifest and
 # Infinity's framework changes ported into your frameworks/base fork.
 ifeq ($(ATHENA_INCLUDE_INFINITY),true)
 PRODUCT_PACKAGES += \
-    AxQuickLook \
     AxThemeStore
 include packages/overlays/Themes/themes.mk
 endif

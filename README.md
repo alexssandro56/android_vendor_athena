@@ -13,6 +13,7 @@ Configuração da ROM [ATHENA](https://github.com/alexssandro56/athena_manifest)
 | `overlay/common/` | padrões do framework (acesso do Athena Center ao Não perturbe) |
 | `overlay/AthenaFrameworkOverlay/` | papel de parede padrão (RRO com prioridade acima do `FrameworkOverlayCustom` da ZeroOne) |
 | `bootanimation/` | animações de boot claro e escuro; o `vendor/lineage` (fork `athena-17`) usa estas no lugar das da ZeroOne |
+| `sdk/` | bibliotecas de outros projetos que os apps precisam (`ax_platform_hooks`, da AxionOS) |
 | `tools/athena-ota-json.py` | gera o `<device>.json` da OTA a partir do zip compilado |
 | `overlay/common/packages/apps/Updater/` | o atualizador busca as builds da ATHENA (`AthenaOs-onyx/OTA`), não as da ZeroOne |
 | `tools/generate_athena_art.py` | desenha as animações, o papel de parede e as prévias em `art/` (Pillow) |
@@ -26,7 +27,8 @@ Variáveis que o aparelho pode definir antes de herdar `config/common.mk`:
 | `ATHENA_BUILD_TYPE` | `UNOFFICIAL` |
 | `ATHENA_INCLUDE_WEATHER` | vazio (desligado): OmniJaws (clima) |
 | `ATHENA_INCLUDE_OPTIMIZER` | vazio (desligado): OptimizationEngine (Lunaris) |
-| `ATHENA_INCLUDE_INFINITY` | vazio (desligado): AxQuickLook, AxThemeStore, Themes |
+| `ATHENA_INCLUDE_QUICKLOOK` | vazio (desligado): AxQuickLook (Infinity X) |
+| `ATHENA_INCLUDE_INFINITY` | vazio (desligado): AxThemeStore, Themes |
 | `TARGET_INCLUDE_PENTAS` | vazio (desligado) |
 
 ## Visual
