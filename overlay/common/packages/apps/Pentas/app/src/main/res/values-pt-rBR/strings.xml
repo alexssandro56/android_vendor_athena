@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- ATHENA: Brazilian Portuguese for Pentas, which ships without it. -->
+<resources>
+    <string name="app_selector_label">Escolha seu jogo</string>
+    <string name="per_app_title">Configurar jogo</string>
+    <string name="tile_stay_awake">Manter tela ligada</string>
+    <string name="tile_dnd">Não perturbe</string>
+    <string name="tile_auto_rotate">Girar automaticamente</string>
+    <string name="tile_airplane_mode">Modo avião</string>
+    <string name="tile_mobile_data">Dados móveis</string>
+    <string name="tile_flashlight">Lanterna</string>
+    <string name="tile_dark_mode">Tema escuro</string>
+    <string name="tile_location">Localização</string>
+    <string name="tile_battery_saver">Economia de bateria</string>
+    <string name="tile_hotspot">Ponto de acesso</string>
+    <string name="tile_night_light">Luz noturna</string>
+    <string name="tile_data_saver">Economia de dados</string>
+    <string name="tile_color_inversion">Inversão de cores</string>
+    <string name="tile_usb_tether">Ancoragem USB</string>
+    <string name="tile_cast">Transmitir</string>
+    <string name="tile_screenshot">Captura de tela</string>
+    <string name="tile_lock_gesture">Bloquear gestos</string>
+    <string name="tile_rotation_lock">Bloquear rotação</string>
+    <string name="tile_super_touch">Toque turbo</string>
+    <string name="tile_stats_record">Gravar estatísticas</string>
+    <string name="call_answered">Chamada de %1$s atendida</string>
+    <string name="call_declined">Chamada de %1$s recusada</string>
+</resources>

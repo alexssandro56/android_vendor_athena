@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- ATHENA: Brazilian Portuguese for OmniJaws (missing strings), which ships without it. -->
+<resources>
+    <string name="omnijaws_widget_sub_locality_title">Mostrar bairro</string>
+    <string name="omnijaws_widget_sub_locality_summary">Mostra o bairro abaixo do nome da cidade</string>
+    <string name="omnijaws_forecast_yesterday">Ontem</string>
+    <string name="omnijaws_forecast_tomorrow">Amanhã</string>
+    <string name="omnijaws_forecast_view_line">Linha</string>
+    <string name="omnijaws_forecast_view_list">Lista</string>
+    <string name="omnijaws_detail_air_quality">Qualidade do ar</string>
+    <string name="omnijaws_aqi_level_good">Boa</string>
+    <string name="omnijaws_aqi_level_moderate">Moderada</string>
+    <string name="omnijaws_aqi_level_sensitive">Ruim para grupos sensíveis</string>
+    <string name="omnijaws_aqi_level_unhealthy">Ruim</string>
+    <string name="omnijaws_aqi_level_very_unhealthy">Muito ruim</string>
+    <string name="omnijaws_aqi_level_hazardous">Perigosa</string>
+    <string name="omnijaws_aqi_level_satisfactory">Satisfatória</string>
+    <string name="omnijaws_aqi_level_poor">Ruim</string>
+    <string name="omnijaws_aqi_level_very_poor">Muito ruim</string>
+    <string name="omnijaws_aqi_level_severe">Severa</string>
+    <string name="omnijaws_weather_pebble_widget">Clima compacto</string>
+    <string name="omnijaws_weather_pebble_widget_desc">Temperatura e condição atuais</string>
+    <string name="omnijaws_error_location_permission">É preciso acesso à localização</string>
+    <string name="omnijaws_error_location_permission_summary">Permita o acesso à localização para ver o clima onde você está, ou escolha um local manualmente</string>
+    <string name="omnijaws_error_api_key_missing">É preciso uma chave de API</string>
+    <string name="omnijaws_error_api_key_missing_summary">O provedor de clima escolhido precisa de uma chave de API. Adicione uma nas configurações ou escolha outro provedor.</string>
+</resources>

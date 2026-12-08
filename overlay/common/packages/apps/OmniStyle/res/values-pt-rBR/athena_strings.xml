@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The ATHENA Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- ATHENA: Brazilian Portuguese for OmniStyle (missing strings), which ships without it. -->
+<resources>
+    <string name="browse_theme_header">Cabeçalhos de tema</string>
+    <string name="pick_header">Escolher imagem do cabeçalho</string>
+    <string name="navigate_up">Navegar para cima</string>
+    <string name="header_current">Cabeçalho atual</string>
+    <string name="header_pack_summary">%1$s · por %2$s</string>
+    <string name="header_empty_title">Nenhum pacote de cabeçalhos instalado</string>
+    <string name="header_empty_summary">Os pacotes de cabeçalhos instalados aparecem aqui</string>
+    <string name="header_pack_empty">Este pacote não tem cabeçalhos</string>
+    <plurals name="header_count">
+        <item quantity="one">%d cabeçalho</item>
+        <item quantity="other">%d cabeçalhos</item>
+    </plurals>
+</resources>

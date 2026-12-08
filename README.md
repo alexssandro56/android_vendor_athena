@@ -17,6 +17,7 @@ Configuração da ROM [ATHENA](https://github.com/alexssandro56/athena_manifest)
 | `tools/athena-keys.sh` | cria as chaves próprias (release-keys) em `vendor/lineage-priv/keys` |
 | `tools/athena-ota-json.py` | gera o `<device>.json` da OTA a partir do zip compilado |
 | `overlay/common/packages/apps/Updater/` | o atualizador busca as builds da ATHENA (`AthenaOs-onyx/Ota`), não as da ZeroOne |
+| `overlay/common/packages/{apps,services}/…/values-pt-rBR/` | tradução pt-BR do Pentas, OptimizationEngine, AxQuickLook, OmniStyle e OmniJaws (que vêm sem ela ou incompletos) |
 | `tools/generate_athena_art.py` | desenha as animações, o papel de parede e as prévias em `art/` (Pillow) |
 | `tools/athena-port.sh` | prepara o branch `athena-17` de um fork do framework e lista os commits da Yasvara e do Infinity X |
 
