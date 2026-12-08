@@ -21,3 +21,6 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.athena.codename=$(ATHENA_CODENAME) \
     ro.athena.build.type=$(ATHENA_BUILD_TYPE) \
     ro.athena.maintainer=$(ATHENA_MAINTAINER)
+
+# The build banner (lunch) and ZeroOne's tools print ZEROONE_BUILD_VERSION: show ATHENA's.
+ZEROONE_BUILD_VERSION := $(ATHENA_VERSION)
