@@ -330,6 +330,10 @@ StreamInWorkerLogic::Status StreamInWorkerLogic::cycle() {
                 populateReplyWrongState(&reply, command);
             }
             break;
+        case Tag::flushFromFrame:
+            // Not supported: getFlushFromFrameSupport() reports it.
+            LOG(WARNING) << __func__ << ": flushFromFrame is not supported";
+            break;
     }
     reply.state = mState;
     LOG(severity) << __func__ << ": writing reply " << reply.toString();
@@ -652,6 +656,10 @@ StreamOutWorkerLogic::Status StreamOutWorkerLogic::cycle() {
             } else {
                 populateReplyWrongState(&reply, command);
             }
+            break;
+        case Tag::flushFromFrame:
+            // Not supported: getFlushFromFrameSupport() reports it.
+            LOG(WARNING) << __func__ << ": flushFromFrame is not supported";
             break;
     }
     reply.state = mState;

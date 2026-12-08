@@ -139,6 +139,13 @@ class Module : public ::aidl::android::hardware::audio::core::BnModule,
             override;
     ndk::ScopedAStatus supportsVariableLatency(bool* _aidl_return) override;
     ndk::ScopedAStatus getAAudioMixerBurstCount(int32_t* _aidl_return) override;
+    // Android 17 (IModule V4): flush from frame is not supported by this HAL.
+    ndk::ScopedAStatus getFlushFromFrameSupport(
+            const ::aidl::android::media::audio::common::AudioPortConfig& /*in_config*/,
+            ::aidl::android::media::audio::common::FlushFromFrameSupport* /*_aidl_return*/)
+            override {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
     ndk::ScopedAStatus getAAudioHardwareBurstMinUsec(int32_t* _aidl_return) override;
     // #################### end of overriding APIs from IModule ####################
 

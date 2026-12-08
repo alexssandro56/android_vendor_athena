@@ -460,6 +460,12 @@ class StreamCommonDelegator : public ::aidl::android::hardware::audio::core::BnS
         : mDelegate(delegate) {}
 
   private:
+    // Android 17 (IStreamCommon V4): not supported by this HAL.
+    ndk::ScopedAStatus createMmapBuffer(
+            ::aidl::android::hardware::audio::core::MmapBufferDescriptor* /*_aidl_return*/)
+            override {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
     ndk::ScopedAStatus close() override {
         auto delegate = mDelegate.lock();
         return delegate != nullptr ? delegate->close()
