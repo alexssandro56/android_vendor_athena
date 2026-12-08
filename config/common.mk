@@ -50,12 +50,11 @@ PRODUCT_PACKAGES += \
 include packages/overlays/Themes/themes.mk
 endif
 
-# Pentas (Yasvara). Needs snippets/athena-pentas.xml in the manifest and the
-# Yasvara framework ports; devices set TARGET_INCLUDE_PENTAS := true and
-# include packages/apps/Pentas/sepolicy/sepolicy.mk from BoardConfig.
+# Pentas (Yasvara's game sidebar, AOSPA ShadeDark's version). Needs
+# snippets/athena-pentas.xml in the manifest and GameSpace in frameworks/base;
+# devices set TARGET_INCLUDE_PENTAS := true and include
+# packages/apps/Pentas/sepolicy/sepolicy.mk from BoardConfig.
 ifeq ($(TARGET_INCLUDE_PENTAS),true)
 PRODUCT_PACKAGES += \
-    Pentas \
-    pantaud \
-    pantau_atlas
+    Pentas
 endif
