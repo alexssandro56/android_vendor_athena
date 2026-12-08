@@ -44,7 +44,7 @@
     <string name="cancel_detail">Cancelar interrompe as próximas tarefas. Um pedido de cache ou armazenamento já aceito pelo Android pode terminar em segundo plano.</string>
     <string name="last_report">Último relatório concluído</string>
     <string name="scope_note">Só o usuário principal. Arquivos pessoais e dados dos apps são preservados. Memória livre e cobertura de compilação não são notas de saúde do aparelho.</string>
-    <string name="deep_warning">A compilação speed exige o carregador conectado ou bateria acima de 25% e pode demorar. Pode usar mais armazenamento; a compilação para antes do próximo app se, fora da tomada, a bateria chegar a 25% ou o aparelho esquentar demais.</string>
+    <string name="deep_warning" formatted="false">A compilação speed exige o carregador conectado ou bateria acima de 25% e pode demorar. Pode usar mais armazenamento; a compilação para antes do próximo app se, fora da tomada, a bateria chegar a 25% ou o aparelho esquentar demais.</string>
     <string name="confirm_detail">Só as ações escolhidas serão executadas. Você pode sair desta tela e voltar para ver o progresso.</string>
     <string name="start">Iniciar manutenção</string>
     <string name="go_back">Voltar</string>
