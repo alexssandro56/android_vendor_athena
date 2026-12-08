@@ -30,11 +30,21 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     OmniStyle
 
+# Weather (OmniJaws, Infinity X) and Lunaris's OptimizationEngine. Both need
+# frameworks/base changes (AthenaOs-onyx/android_frameworks_base#3).
+ifeq ($(ATHENA_INCLUDE_WEATHER),true)
+PRODUCT_PACKAGES += \
+    OmniJaws
+endif
+ifeq ($(ATHENA_INCLUDE_OPTIMIZER),true)
+PRODUCT_PACKAGES += \
+    OptimizationEngine
+endif
+
 # From Infinity X: needs snippets/athena-infinity.xml in the manifest and
 # Infinity's framework changes ported into your frameworks/base fork.
 ifeq ($(ATHENA_INCLUDE_INFINITY),true)
 PRODUCT_PACKAGES += \
-    OmniJaws \
     AxQuickLook \
     AxThemeStore
 include packages/overlays/Themes/themes.mk

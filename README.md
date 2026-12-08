@@ -22,7 +22,9 @@ Variáveis que o aparelho pode definir antes de herdar `config/common.mk`:
 |---|---|
 | `ATHENA_MAINTAINER` | `unknown` |
 | `ATHENA_BUILD_TYPE` | `UNOFFICIAL` |
-| `ATHENA_INCLUDE_INFINITY` | vazio (desligado): OmniJaws, AxQuickLook, AxThemeStore, Themes |
+| `ATHENA_INCLUDE_WEATHER` | vazio (desligado): OmniJaws (clima) |
+| `ATHENA_INCLUDE_OPTIMIZER` | vazio (desligado): OptimizationEngine (Lunaris) |
+| `ATHENA_INCLUDE_INFINITY` | vazio (desligado): AxQuickLook, AxThemeStore, Themes |
 | `TARGET_INCLUDE_PENTAS` | vazio (desligado) |
 
 ## Visual
