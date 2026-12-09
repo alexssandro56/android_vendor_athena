@@ -74,15 +74,20 @@ endif
 
 # From Lunaris (16.2): call recording (BCR), an on-device log reader (Matlog) and
 # extra Bluetooth headset settings (BtHelper). They need snippets/athena-lunaris.xml
-# in the manifest; BtHelper links sdk/hiddenapibypass.
+# in the manifest (each is skipped while its project is missing); BtHelper links
+# sdk/hiddenapibypass.
 ifeq ($(ATHENA_INCLUDE_BCR),true)
 $(call inherit-product-if-exists, vendor/bcr/bcr.mk)
 endif
 ifeq ($(ATHENA_INCLUDE_MATLOG),true)
+ifneq ($(wildcard packages/apps/Matlog/Android.bp),)
 PRODUCT_PACKAGES += \
     MatLog
 endif
+endif
 ifeq ($(ATHENA_INCLUDE_BTHELPER),true)
+ifneq ($(wildcard packages/apps/BtHelper/Android.bp),)
 PRODUCT_PACKAGES += \
     BtHelper
+endif
 endif
