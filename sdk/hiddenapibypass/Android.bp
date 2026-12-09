@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: The ATHENA Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// LSPosed's HiddenApiBypass 6.1 (Apache-2.0), as Lunaris-AOSP/vendor_extras (16.2)
+// ships it under libs/. BtHelper (Lunaris) links it.
+
+android_library_import {
+    name: "custom-sdk_org.lsposed.hiddenapibypass_hiddenapibypass",
+    aars: ["org/lsposed/hiddenapibypass/hiddenapibypass/6.1/hiddenapibypass-6.1.aar"],
+    sdk_version: "36",
+    min_sdk_version: "36",
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    visibility: ["//visibility:public"],
+}

@@ -71,3 +71,18 @@ ifeq ($(TARGET_INCLUDE_PENTAS),true)
 PRODUCT_PACKAGES += \
     Pentas
 endif
+
+# From Lunaris (16.2): call recording (BCR), an on-device log reader (Matlog) and
+# extra Bluetooth headset settings (BtHelper). They need snippets/athena-lunaris.xml
+# in the manifest; BtHelper links sdk/hiddenapibypass.
+ifeq ($(ATHENA_INCLUDE_BCR),true)
+$(call inherit-product-if-exists, vendor/bcr/bcr.mk)
+endif
+ifeq ($(ATHENA_INCLUDE_MATLOG),true)
+PRODUCT_PACKAGES += \
+    MatLog
+endif
+ifeq ($(ATHENA_INCLUDE_BTHELPER),true)
+PRODUCT_PACKAGES += \
+    BtHelper
+endif
