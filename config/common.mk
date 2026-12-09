@@ -16,6 +16,16 @@ $(call inherit-product, $(ATHENA_VENDOR)/config/version.mk)
 
 PRODUCT_PACKAGE_OVERLAYS += $(ATHENA_VENDOR)/overlay/common
 
+# ATHENA's name in place of ZeroOne's (Settings, ZeroOne Hub, LineageParts, lineage-sdk),
+# made by tools/gen_athena_branding.py. It has to come before vendor/lineage's overlays,
+# which already rename LineageOS to ZeroOne, so the device's product makefile lists it
+# itself, before inheriting anything (its own overlays win over inherited ones):
+#
+#   PRODUCT_PACKAGE_OVERLAYS += vendor/athena/overlay/branding
+#
+# Devices also set ZEROONE_BOOTANIMATION_STYLES := (empty): ZeroOne Hub's extra boot
+# animation styles carry ZeroOne's logo; ATHENA's own animation replaces the default one.
+
 # ATHENA apps
 PRODUCT_PACKAGES += \
     AthenaCenter
@@ -70,4 +80,24 @@ endif
 ifeq ($(TARGET_INCLUDE_PENTAS),true)
 PRODUCT_PACKAGES += \
     Pentas
+endif
+
+# From Lunaris (16.2): call recording (BCR), an on-device log reader (Matlog) and
+# extra Bluetooth headset settings (BtHelper). They need snippets/athena-lunaris.xml
+# in the manifest (each is skipped while its project is missing); BtHelper links
+# sdk/hiddenapibypass.
+ifeq ($(ATHENA_INCLUDE_BCR),true)
+$(call inherit-product-if-exists, vendor/bcr/bcr.mk)
+endif
+ifeq ($(ATHENA_INCLUDE_MATLOG),true)
+ifneq ($(wildcard packages/apps/Matlog/Android.bp),)
+PRODUCT_PACKAGES += \
+    MatLog
+endif
+endif
+ifeq ($(ATHENA_INCLUDE_BTHELPER),true)
+ifneq ($(wildcard packages/apps/BtHelper/Android.bp),)
+PRODUCT_PACKAGES += \
+    BtHelper
+endif
 endif
